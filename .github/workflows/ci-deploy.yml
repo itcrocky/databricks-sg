@@ -41,4 +41,4 @@ jobs:
           echo "token = $DATABRICKS_TOKEN" >> ~/.databricks/.databricks.cfg
 
           # Update repo inside Databricks workspace (requires Git Integration configured)
-          databricks repos update /Workspace/Users/alan.yeung@itchannel.com.hk/Databrick-CI-CD-PROD --branch main
+          databricks repos update /Workspace/Users/rocky.chan@itchannel.com.hk/Databrick-CI-CD-PROD --branch main
