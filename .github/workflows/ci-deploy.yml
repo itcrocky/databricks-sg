@@ -2,40 +2,41 @@ name: CI - Lint, Test, Deploy to Databricks
 
 on:
   push:
-    branches: [ main ]
+    branches:
+      - main
 
 jobs:
   build-test-deploy:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout
-      uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-    - name: Set up Python
-      uses: actions/setup-python@v4
-      with:
-        python-version: '3.9'
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
 
-    - name: Lint (flake8 + sqlfluff)
-      run: |
-        pip install flake8 sqlfluff
-        flake8 src/ tests || true
-        sqlfluff lint sql || true
+      - name: Lint (flake8 + sqlfluff)
+        run: |
+          pip install flake8 sqlfluff
+          flake8 src/ tests || true
+          sqlfluff lint sql || true
 
-    - name: Run tests
-      run: |
-        pip install pytest pyspark
-        pytest tests || true
+      - name: Run tests
+        run: |
+          pip install pytest pyspark
+          pytest tests || true
 
-    - name: Deploy - configure Databricks CLI
-      env:
-        DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
-        DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
-      run: |
-        pip install databricks-cli
-        mkdir -p ~/.databricks
-        cat > ~/.databricks/.databricks.cfg <<EOF
+      - name: Deploy - configure Databricks CLI
+        env:
+          DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+          DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+        run: |
+          pip install databricks-cli
+          mkdir -p ~/.databricks
+          cat > ~/.databricks/.databricks.cfg <<EOF
 [DEFAULT]
 host = $DATABRICKS_HOST
 token = $DATABRICKS_TOKEN
