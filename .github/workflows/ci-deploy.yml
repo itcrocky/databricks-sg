@@ -34,10 +34,11 @@ jobs:
           DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
           DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
         run: |
-          pip install databricks-cli <<EOF
-[DEFAULT]
-host = $DATABRICKS_HOST
-token = $DATABRICKS_TOKEN
-EOF
-        # Update repo inside Databricks workspace (requires Git Integration configured)
-        databricks repos update /Workspace/Users/rocky.chan@itchannel.com.hk/databricks-sg --branch main
+          pip install databricks-cli
+          mkdir -p ~/.databricks
+          echo "[DEFAULT]" > ~/.databricks/.databricks.cfg
+          echo "host = $DATABRICKS_HOST" >> ~/.databricks/.databricks.cfg
+          echo "token = $DATABRICKS_TOKEN" >> ~/.databricks/.databricks.cfg
+
+          # Update repo inside Databricks workspace (requires Git Integration configured)
+          databricks repos update /Workspace/Users/alan.yeung@itchannel.com.hk/Databrick-CI-CD-PROD --branch main
